@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DIGITAL GENIUS MONOPOLY</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:'Sarabun','Noto Sans Thai',Tahoma,sans-serif;background:linear-gradient(135deg,#0f172a,#312e81);color:#fff;min-height:100vh}
+button{font:inherit;background:#7c3aed;color:#fff;border:0;border-radius:10px;padding:8px 12px;margin:3px;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}button:hover:not(:disabled){background:#9f67ff}
+.ct2{max-width:520px;margin:5vh auto;text-align:center;padding:16px}.ct2 button{display:block;width:100%;font-size:18px;padding:12px}.ct2 h1{color:#fde047}
+select,input{font:inherit;padding:6px;border-radius:8px;border:0;margin:3px}
+#g{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:8px}
+#bd{display:grid;grid-template:repeat(9,1fr)/repeat(9,1fr);width:min(96vw,calc(100vh - 16px),700px);aspect-ratio:1;gap:2px;background:#1e1b4b;padding:3px;border-radius:12px}
+.t{position:relative;background:#fff;color:#111;border:3px solid #fff;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:min(1.9vw,11px);line-height:1.1;text-align:center;cursor:pointer;overflow:hidden}
+.t b{position:absolute;top:0;left:0;right:0;height:20%}.t span{font-size:1.9em}
+.t u{position:absolute;bottom:1px;display:flex;gap:1px;text-decoration:none}.t i{width:1.2em;height:1.2em;border-radius:50%;border:1px solid #000;display:block}
+#ct{grid-area:2/2/9/9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(#4c1d95,#1e1b4b);border-radius:10px;font-size:min(2.4vw,15px);padding:4px}
+#ct h2{margin:0;font-size:1.6em;color:#fde047}#ct p{margin:3px}
+.dc{font-size:min(10vw,64px);line-height:1}.dc em{display:inline-block;width:1.2em;background:#fff;color:#111;border-radius:14%;margin:0 6px;font-style:normal;font-size:.7em;box-shadow:0 3px #0006}
+#rb{font-size:1.4em;padding:10px 18px;background:#f59e0b;color:#111}
+.bn{min-height:2.6em;background:#0004;padding:4px 8px;border-radius:8px;max-width:92%}
+#pn{flex:1 1 260px;max-width:420px}
+.pl{border:2px solid;border-radius:10px;padding:6px 8px;margin:4px 0;background:#0003;font-size:14px;text-align:left}.pl.on{background:#fde04733}
+.lg{font-size:12px;background:#0004;border-radius:8px;padding:6px;max-height:200px;overflow:auto;text-align:left}
+.ov{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:9;padding:8px}
+.md{background:#1e1b4b;border:2px solid #a78bfa;border-radius:14px;padding:14px;max-width:460px;width:100%;max-height:92vh;overflow:auto;line-height:1.5;font-size:15px}
+.md h3{margin:0 0 6px;color:#fde047}.bt button{display:block;width:calc(100% - 6px)}
+.bar{display:inline-block;width:90px;height:8px;background:#fff3;border-radius:4px;vertical-align:middle}.bar i{display:block;height:100%;background:#4ade80;border-radius:4px}
+</style></head><body><div id="app"></div><script>
+const $=s=>document.querySelector(s),sl=t=>new Promise(r=>setTimeout(r,t));
+const GR={d:['เมืองข้อมูล','📊','#29b6f6'],a:['เมืองอัลกอริทึม','🧩','#ab47bc'],p:['เมืองนักพัฒนาโปรแกรม','💻','#43a047'],c:['เมืองไซเบอร์','🔒','#e53935'],m:['เมืองรู้เท่าทันสื่อ','📰','#fb8c00'],x:['เมืองนักพัฒนาแอป','📱','#00acc1'],s:['เมืองอัจฉริยะ','🏙️','#d81b60'],l:['เมืองคลาวด์','☁️','#795548'],n:['ศูนย์เครือข่าย','🌐','#607d8b']};
+const PR={d:60,a:100,p:140,c:180,m:220,x:260,s:300,l:340,n:200};
+const B='S d Qd d C a T a p Qa p C c c T m Qm m x C x n s T Qs s J l C l W G'.split(' ');
+const LB={S:'START',Q:'ทดสอบ',C:'การ์ด',T:'ภาษี',J:'ตรวจสอบ',W:'WiFi',G:'ส่งตรวจ'},IC={S:'🏁',Q:'❓',C:'🎴',T:'💸',J:'🚔',W:'📶',G:'🚨'};
+const CT=['ม.3/1 พัฒนาแอป','ม.3/2 ข้อมูล','ม.3/3 รู้เท่าทันสื่อ','ม.3/4 ความปลอดภัย'],COL=['#e53935','#1e88e5','#43a047','#fb8c00'];
+const QS=[
+[0,'ก่อนพัฒนาแอปบันทึกรายจ่าย ควรทำสิ่งใดเป็นขั้นแรก',['เขียนโปรแกรมทันที','วิเคราะห์ปัญหาและความต้องการของผู้ใช้','ตกแต่งหน้าจอ','เผยแพร่แอป'],1,'ต้องเข้าใจปัญหาและความต้องการก่อน จึงกำหนดขอบเขตการพัฒนาได้'],
+[0,'การทดสอบแอปพลิเคชันมีไว้เพื่ออะไร',['ค้นหาข้อผิดพลาดแล้วปรับปรุง','เพิ่มสีสัน','ลดราคาแอป','ลบข้อมูลผู้ใช้'],0,'ทดสอบเพื่อหาข้อบกพร่องและนำมาปรับปรุงก่อนใช้งานจริง'],
+[0,'ลำดับขั้นตอนที่ชัดเจนเพื่อแก้ปัญหา เรียกว่าอะไร',['อัลกอริทึม','ไวรัส','พิกเซล','แคช'],0,'อัลกอริทึมคือขั้นตอนวิธีที่เป็นลำดับและชัดเจน'],
+[1,'อายุ 15, 16, 17, 170, 18 ค่าใดน่าจะผิดพลาด',['15','16','170','18'],2,'170 ต่างจากข้อมูลอื่นมาก ควรตรวจสอบก่อนนำไปวิเคราะห์'],
+[1,'กราฟชนิดใดเหมาะกับการเปรียบเทียบปริมาณของแต่ละหมวด',['กราฟแท่ง','รหัสผ่าน','ไฟร์วอลล์','อีเมล'],0,'กราฟแท่งช่วยเปรียบเทียบค่าของแต่ละหมวดได้ชัดเจน'],
+[1,'การลบข้อมูลซ้ำและแก้ค่าที่พิมพ์ผิด เรียกว่าอะไร',['การทำความสะอาดข้อมูล','การเข้ารหัส','การโฆษณา','การดาวน์โหลด'],0,'เป็นขั้นเตรียมข้อมูลให้ถูกต้องก่อนประมวลผล'],
+[2,'ข่าวด่วนในโซเชียลไม่มีแหล่งอ้างอิง ควรทำอย่างไร',['แชร์ทันที','เชื่อเพราะคนแชร์เยอะ','ตรวจสอบกับแหล่งข่าวที่น่าเชื่อถือก่อน','ส่งต่อให้ทุกคน'],2,'ตรวจแหล่งที่มาและหลักฐานก่อนเผยแพร่ เพื่อไม่ให้ข่าวปลอมแพร่กระจาย'],
+[2,'ข้อใดเป็นข้อเท็จจริง',['ร้านนี้อร่อยที่สุด','น้ำบริสุทธิ์เดือดที่ 100°C ที่ระดับน้ำทะเล','หนังเรื่องนี้น่าเบื่อ','วิชานี้ยากที่สุด'],1,'ข้อเท็จจริงพิสูจน์ได้ ส่วนความคิดเห็นขึ้นกับความรู้สึก'],
+[2,'สิ่งใดช่วยประเมินความน่าเชื่อถือของข้อมูลได้ดีที่สุด',['จำนวนไลก์','ผู้เผยแพร่ หลักฐาน และวันที่','ความสวยของภาพ','ความยาวของข้อความ'],1,'แหล่งที่มา หลักฐาน และความทันสมัยบอกความน่าเชื่อถือได้'],
+[3,'รหัสผ่านใดปลอดภัยกว่า',['123456','password','วันเดือนปีเกิด','ยาวและผสมตัวอักษร ตัวเลข สัญลักษณ์'],3,'รหัสผ่านยาวและคาดเดายากช่วยป้องกันบัญชี'],
+[3,'อีเมลแจ้งว่าบัญชีถูกระงับ ให้คลิกลิงก์กรอกรหัสผ่านด่วน ควรทำอย่างไร',['คลิกทันที','ไม่คลิก แล้วตรวจกับเว็บไซต์ทางการ','ตอบกลับพร้อมรหัสผ่าน','ส่งต่อให้เพื่อน'],1,'ลักษณะนี้เข้าข่ายหลอกลวง (Phishing)'],
+[3,'การนำภาพที่ผู้อื่นสร้างไปใช้โดยไม่ได้รับอนุญาต เกี่ยวข้องกับเรื่องใด',['ลิขสิทธิ์','ความเร็วอินเทอร์เน็ต','ขนาดไฟล์','สีของภาพ'],0,'ผลงานสร้างสรรค์ได้รับความคุ้มครองตามกฎหมายลิขสิทธิ์']];
+const CD=[['พัฒนาแอปพลิเคชันสำเร็จ ได้รับเงินรางวัล',150],['ถูกหลอกให้คลิกลิงก์ Phishing เสียค่าเสียหาย',-100],['ตั้งรหัสผ่านอย่างปลอดภัย ได้รับรางวัล',80],['ข้อมูลสูญหาย เสียค่ากู้คืนข้อมูล',-80],['รายงานข่าวปลอมอย่างถูกต้อง ได้รับโบนัส',100],['ใช้ซอฟต์แวร์ละเมิดลิขสิทธิ์ เสียค่าปรับ',-120],['ตรวจพบข่าวปลอมได้ไว ได้รับการ์ดออกจากศูนย์ตรวจสอบ',0,1],['พัฒนาโครงงานร่วมกับเพื่อน ได้รับเงินทุน',200]];
+let S=null,busy=0,on=1,inG=0,AC,dv=[1,1],lastQ=-1,MEM=null;
+const P=()=>S.pl[S.cur],gi=g=>B.map((x,i)=>x==g?i:-1).filter(i=>i>=0),nm=i=>{const g=B[i];return g=='n'?GR.n[0]:GR[g][0]+' '+(gi(g).indexOf(i)+1)};
+const save=()=>{try{localStorage.dgm=JSON.stringify(S)}catch(e){MEM=JSON.stringify(S)}};
+const load=()=>{try{const t=localStorage.dgm||MEM;return t?JSON.parse(t):null}catch(e){return MEM?JSON.parse(MEM):null}};
+function beep(f,d=.1){if(!on)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function xy(i){let r,c;if(i<=8){r=9;c=9-i}else if(i<=16){r=17-i;c=1}else if(i<=24){r=1;c=i-15}else{r=i-23;c=9}return[r,c]}
+function modal(h,b){return new Promise(r=>{const o=document.createElement('div');o.className='ov';o.innerHTML='<div class="md">'+h+'<div class="bt">'+b.map((x,i)=>'<button data-i="'+i+'">'+x+'</button>').join('')+'</div></div>';o.onclick=e=>{const i=e.target.dataset.i;if(i!=null){o.remove();r(+i)}};document.body.appendChild(o)})}
+function nw(k,s=S){const p=s.pl[k];let l=0,b=0;for(const i in s.own){const o=s.own[i];if(o.o==k){const v=PR[B[i]];l+=o.mg?v/2:v;b+=o.lv*v/2}}return{c:p.cash,l,b,t:p.cash+l+b}}
+const msg=t=>{S.log.push(t);if(S.log.length>80)S.log.splice(0,30);S.msg=t;draw()};
+function rent(i){const o=S.own[i],g=B[i];if(g=='n')return S.ds*10;const b=PR[g]/10;return o.lv?b*[1,3,6,10][o.lv]:gi(g).every(j=>S.own[j]&&S.own[j].o==o.o)?b*2:b}
+function menu(){inG=0;const s=load();$('#app').innerHTML='<div class="ct2"><h1>🏙️ DIGITAL GENIUS<br>MONOPOLY</h1><p>เกมเศรษฐีพิชิตโลกดิจิทัล · วิทยาการคำนวณ ม.3</p><button data-a="n">▶ เริ่มเกมใหม่</button>'+(s&&!s.over?'<button data-a="c">⏯ เล่นต่อจากที่บันทึก</button>':'')+'<button data-a="i">📖 วิธีการเล่นและเนื้อหา</button><button data-a="r">📈 รายงานผลการเรียนรู้</button><button data-a="s">'+(on?'🔊 เสียง: เปิด':'🔇 เสียง: ปิด')+'</button></div>'}
+function how(){modal('<h3>📖 วิธีการเล่น</h3>• ผู้เล่น 2–4 คนผลัดกันทอยลูกเต๋าและเดินตามช่อง ผ่าน START รับ 200<br>• ซื้อเมืองที่ไม่มีเจ้าของ คนอื่นมาตกต้องจ่ายค่าเช่า ครองครบ 2 แห่งในสีเดียวกันแล้วสร้างอาคารได้ 3 ระดับ (ปุ่มทรัพย์สิน)<br>• ❓ ตอบคำถาม ถูก +100 ผิด −50 · 🎴 การ์ดเหตุการณ์ · 💸 ภาษี<br>• ทอยเลขคู่ได้ทอยอีก คู่ 3 ครั้งติดเข้า 🚔 ออกได้โดยจ่าย 100 / ใช้การ์ด / ทอยเลขคู่<br>• เงินไม่พอ ระบบขายอาคารและจำนองให้ ถ้ายังไม่พอจะล้มละลาย<br>• จบเมื่อครบรอบหรือเหลือคนสุดท้าย ตัดสินด้วยทรัพย์สินสุทธิ<br>📚 เนื้อหา: ม.3/1 พัฒนาแอป · ม.3/2 ข้อมูล · ม.3/3 รู้เท่าทันสื่อ · ม.3/4 ใช้เทคโนโลยีอย่างปลอดภัย',['ปิด'])}
+function setup(){$('#app').innerHTML='<div class="ct2"><h2>ตั้งค่าเกม</h2>จำนวนผู้เล่น <select id="np"><option>2<option>3<option>4</select><div id="ni"></div>จำนวนรอบ <select id="nr"><option>20<option>30<option>40</select><br><button data-a="go">🎲 เริ่มเล่น</button><button data-a="k">กลับเมนู</button></div>';const f=()=>{$('#ni').innerHTML=Array.from({length:+$('#np').value},(_,k)=>'<div><span style="color:'+COL[k]+'">●</span> <input value="ผู้เล่น '+(k+1)+'" maxlength="12"></div>').join('')};$('#np').onchange=f;f()}
+function go(){const n=[...document.querySelectorAll('#ni input')].map((x,k)=>x.value.replace(/[<>&",]/g,'').trim()||'ผู้เล่น '+(k+1));S={pl:n.map((t,k)=>({n:t,c:COL[k],cash:1500,pos:0,jail:0,dc:0,free:0,alive:1,st:[[0,0],[0,0],[0,0],[0,0]]})),own:{},cur:0,round:1,maxR:+$('#nr').value,log:['เริ่มเกม!'],dk:[],ds:0,msg:'ผู้เล่นคนแรกทอยลูกเต๋าได้เลย!'};busy=0;inG=1;save();draw()}
+function draw(){
+let h='<div id="g"><div id="bd">';
+for(let i=0;i<32;i++){const[r,c]=xy(i),g=B[i],o=S.own[i],q=g[0]=='Q'?'Q':g,pr=GR[g],ow=o?S.pl[o.o].c:'';
+h+='<div class="t" data-i="'+i+'" style="grid-area:'+r+'/'+c+';'+(ow?'border-color:'+ow+';box-shadow:inset 0 0 0 2px '+ow:'')+'">'+(pr?'<b style="background:'+pr[2]+'"></b>':'')+'<span>'+(pr?pr[1]:IC[q])+'</span><small>'+(pr?nm(i).replace('เมือง',''):LB[q])+'</small>'+(pr?'<small>'+(o?(o.mg?'จำนอง':'★'.repeat(o.lv)||'●'):PR[g])+'</small>':'')+'<u>'+S.pl.map(p=>p.alive&&p.pos==i?'<i style="background:'+p.c+'"></i>':'').join('')+'</u></div>'}
+h+='<div id="ct"><h2>DIGITAL GENIUS<br>MONOPOLY</h2><p>รอบ '+Math.min(S.round,S.maxR)+' / '+S.maxR+'</p><p class="bn">'+(S.msg||'')+'</p><div class="dc"><em>'+dv[0]+'</em><em>'+dv[1]+'</em></div><p>ตาของ <b style="color:'+P().c+'">'+P().n+'</b></p><button id="rb"'+(busy?' disabled':'')+'>🎲 ทอยลูกเต๋า</button></div></div><div id="pn">'
++S.pl.map((p,k)=>{const w=nw(k);return '<div class="pl'+(k==S.cur?' on':'')+'" style="border-color:'+p.c+'"><b style="color:'+p.c+'">'+p.n+'</b> '+(p.alive?(p.jail?'🚔 ในศูนย์ตรวจสอบ':''):'💀 ล้มละลาย')+'<br>💰 '+p.cash+' · สุทธิ '+w.t+' · ที่ดิน '+Object.values(S.own).filter(o=>o.o==k).length+'</div>'}).join('')
++'<div><button data-a="m"'+(busy?' disabled title="กำลังดำเนินเหตุการณ์"':'')+'>🏢 ทรัพย์สิน</button><button data-a="h">📜 ประวัติ</button><button data-a="r">📈 รายงาน</button><button data-a="i">📖 วิธีเล่น</button><button data-a="s">'+(on?'🔊':'🔇')+'</button><button data-a="x"'+(busy?' disabled':'')+'>💾 บันทึกและออก</button></div><div class="lg">'+S.log.slice(-6).reverse().join('<br>')+'</div></div></div>';
+$('#app').innerHTML=h}
+async function spin(){for(let k=0;k<8;k++){dv=[1+Math.random()*6|0,1+Math.random()*6|0];beep(300+k*40,.05);draw();await sl(70)}S.ds=dv[0]+dv[1]}
+function jail(p){p.pos=26;p.jail=1;p.dc=0;beep(150,.3)}
+async function roll(){
+if(busy||S.over)return;busy=1;draw();const p=P();
+if(p.jail){const ch=(p.free?['ใช้การ์ดออกจากศูนย์']:[]).concat(['จ่าย 100 เหรียญ','ทอยหาเลขคู่']);
+const c=ch[await modal('<h3>🚔 '+p.n+' อยู่ในศูนย์ตรวจสอบ</h3>เลือกวิธีออก (เงิน '+p.cash+')',ch)];
+if(c[0]=='ใ'){p.free--;p.jail=0;msg('ใช้การ์ดออกจากศูนย์ตรวจสอบ')}
+else if(c[0]=='จ'&&p.cash>=100){p.cash-=100;p.jail=0;msg(p.n+' จ่าย 100 ออกจากศูนย์ตรวจสอบ')}
+else{await spin();if(dv[0]==dv[1]){p.jail=0;msg('🎉 ทอยได้เลขคู่ ออกจากศูนย์ตรวจสอบ');await walk(p,S.ds)}else msg('ไม่ได้เลขคู่ พักการเดิน 1 รอบ');return endTurn(0)}}
+await spin();const d=dv[0]==dv[1];
+if(d&&++p.dc>=3){msg('ทอยเลขคู่ 3 ครั้งติด! เข้าศูนย์ตรวจสอบ');jail(p);return endTurn(0)}
+await walk(p,S.ds);endTurn(d)}
+async function walk(p,n){for(let k=0;k<n;k++){p.pos=(p.pos+1)%32;if(!p.pos){p.cash+=200;msg('💰 '+p.n+' ผ่าน START รับ 200')}beep(500,.04);draw();await sl(170)}await land(p)}
+async function land(p){
+const i=p.pos,g=B[i],pi=S.cur;
+if(GR[g]){const o=S.own[i],pr=PR[g];
+if(!o){const can=p.cash>=pr;
+const k=await modal('<h3>'+GR[g][1]+' '+nm(i)+'</h3>ราคา '+pr+'<br>ค่าเช่าพื้นฐาน '+(g=='n'?'แต้มลูกเต๋า × 10':pr/10)+'<br>ค่าพัฒนา '+(g=='n'?'-':pr/2)+' ต่อระดับ<br>เงินของคุณ '+p.cash,can?['ซื้อ','ไม่ซื้อ']:['เงินไม่พอซื้อ']);
+if(can&&k==0){p.cash-=pr;S.own[i]={o:pi,lv:0,mg:0};msg('🏠 '+p.n+' ซื้อ '+nm(i)+' ราคา '+pr);beep(700)}else msg(p.n+' ไม่ซื้อ '+nm(i))}
+else if(o.o!=pi){if(o.mg)msg('พื้นที่นี้ถูกจำนอง ไม่ต้องจ่ายค่าเช่า');else{const r=rent(i);msg('💸 '+p.n+' จ่ายค่าเช่า '+r+' ให้ '+S.pl[o.o].n);pay(p,r,o.o)}}
+else msg('พื้นที่ของ '+p.n+' เอง')}
+else if(g=='T'){const a={6:100,14:150,23:200}[i];msg('💸 '+p.n+' จ่ายภาษีดิจิทัล '+a);pay(p,a)}
+else if(g=='G'){msg('🚨 '+p.n+' ถูกส่งเข้าศูนย์ตรวจสอบ');jail(p)}
+else if(g=='W')msg('📶 FREE WIFI พักผ่อนได้ ไม่มีค่าใช้จ่าย')
+else if(g=='C')await card(p);
+else if(g[0]=='Q')await quiz(p,{d:1,a:0,m:2}[g[1]])}
+function liq(p,a){const pi=S.pl.indexOf(p),c0=p.cash,ks=Object.keys(S.own).filter(k=>S.own[k].o==pi);
+ks.forEach(k=>{const o=S.own[k];while(o.lv&&p.cash<a){o.lv--;p.cash+=PR[B[k]]/4}});
+ks.forEach(k=>{const o=S.own[k];if(!o.mg&&!o.lv&&p.cash<a){o.mg=1;p.cash+=PR[B[k]]/2}});
+if(p.cash>c0)msg('🏢 ระบบขายอาคาร/จำนองที่ดินของ '+p.n+' เพื่อชำระเงิน')}
+function pay(p,a,to){const pi=S.pl.indexOf(p);if(p.cash<a)liq(p,a);
+if(p.cash>=a){p.cash-=a;if(to!=null)S.pl[to].cash+=a;return}
+if(to!=null)S.pl[to].cash+=p.cash;p.cash=0;p.alive=0;for(const k in S.own)if(S.own[k].o==pi)delete S.own[k];msg('💀 '+p.n+' ล้มละลาย!')}
+async function quiz(p,c){if(c==null)c=Math.random()*4|0;
+const L=QS.map((q,i)=>i).filter(i=>QS[i][0]==c&&i!=lastQ),i=L[Math.random()*L.length|0],q=QS[i];lastQ=i;
+const o=[0,1,2,3].sort(()=>Math.random()-.5),A='ก ข ค ง'.split(' ');
+const k=await modal('<small>'+CT[c]+'</small><h3>'+q[1]+'</h3>',o.map((x,j)=>A[j]+'. '+q[2][x])),ok=o[k]==q[3];
+p.st[c][1]++;if(ok){p.st[c][0]++;p.cash+=100;beep(880)}else{pay(p,50);beep(200)}
+msg((ok?'✅ ':'❌ ')+p.n+(ok?' ตอบถูก +100':' ตอบผิด −50'));
+await modal('<h3>'+(ok?'✅ ถูกต้อง +100':'❌ ยังไม่ถูก −50')+'</h3>เฉลย: '+q[2][q[3]]+'<br>'+q[4],['ตกลง'])}
+async function card(p){if(!S.dk.length)S.dk=[0,1,2,3,4,5,6,7].sort(()=>Math.random()-.5);const c=CD[S.dk.pop()];
+await modal('<h3>🎴 การ์ดเหตุการณ์ดิจิทัล</h3>'+c[0]+'<br><b>'+(c[2]?'ได้การ์ดออกจากศูนย์ตรวจสอบ':(c[1]>0?'+':'')+c[1]+' เหรียญ')+'</b>',['ตกลง']);
+if(c[2])p.free++;else if(c[1]>0)p.cash+=c[1];else pay(p,-c[1]);msg('🎴 '+p.n+': '+c[0])}
+function endTurn(again){const p=P();
+if(again&&p.alive&&!p.jail&&!S.over){busy=0;msg('🎲 '+p.n+' ทอยได้เลขคู่ ทอยอีกครั้ง!');return}
+p.dc=0;if(S.pl.filter(x=>x.alive).length<2)return fin('เหลือผู้เล่นคนสุดท้าย');
+do{S.cur=(S.cur+1)%S.pl.length;if(!S.cur)S.round++}while(!P().alive);
+if(S.round>S.maxR)return fin('ครบ '+S.maxR+' รอบ');
+busy=0;msg('ตาของ '+P().n);save()}
+async function manage(){if(busy)return;const pi=S.cur,p=P();
+for(;;){const A=[];
+Object.keys(S.own).filter(k=>S.own[k].o==pi).forEach(k=>{const o=S.own[k],g=B[k],v=PR[g],rd=Math.round(v*.55);
+if(o.mg){if(p.cash>=rd)A.push(['ไถ่ถอน '+nm(k)+' (−'+rd+')',()=>{p.cash-=rd;o.mg=0}])}
+else{if(g!='n'&&o.lv<3&&p.cash>=v/2&&gi(g).every(j=>S.own[j]&&S.own[j].o==pi&&!S.own[j].mg))A.push(['สร้าง '+nm(k)+' เป็นระดับ '+(o.lv+1)+' (−'+v/2+')',()=>{p.cash-=v/2;o.lv++}]);
+if(o.lv)A.push(['ขายอาคาร '+nm(k)+' (+'+v/4+')',()=>{p.cash+=v/4;o.lv--}]);else A.push(['จำนอง '+nm(k)+' (+'+v/2+')',()=>{p.cash+=v/2;o.mg=1}])}});
+const k=await modal('<h3>🏢 จัดการทรัพย์สิน: '+p.n+'</h3>เงินสด '+p.cash+(A.length?'':'<br>ยังไม่มีรายการที่ทำได้ (ต้องซื้อที่ดินก่อน)'),A.map(a=>a[0]).concat('ปิด'));
+if(k>=A.length)break;A[k][1]();beep(600);draw()}
+save()}
+function info(i){const g=B[i],pr=GR[g],o=S.own[i];let h='<h3>'+(pr?pr[1]+' '+nm(i):IC[g[0]=='Q'?'Q':g]+' '+LB[g[0]=='Q'?'Q':g])+'</h3>';
+if(pr)h+='ราคา '+PR[g]+'<br>'+(g=='n'?'ค่าบริการ = แต้มลูกเต๋า × 10':'ค่าเช่าระดับ 0–3: '+[1,3,6,10].map(m=>PR[g]/10*m).join(' / ')+'<br>ค่าพัฒนา '+PR[g]/2+' ต่อระดับ')+'<br>เจ้าของ: '+(o?S.pl[o.o].n+(o.mg?' (จำนอง)':'')+' ระดับ '+o.lv:'ยังไม่มี');
+modal(h,['ปิด'])}
+function fin(why){S.over=1;busy=1;save();const r=S.pl.map((p,k)=>[p,nw(k)]).sort((a,b)=>b[0].alive-a[0].alive||b[1].t-a[1].t);
+$('#app').innerHTML='<div class="ct2"><h1>🏆 จบเกม</h1><p>'+why+'</p><h2 style="color:'+r[0][0].c+'">ผู้ชนะ: '+r[0][0].n+'</h2>'+r.map((x,k)=>'<div class="pl" style="border-color:'+x[0].c+'">'+(k+1)+'. '+x[0].n+(x[0].alive?'':' 💀')+'<br>เงินสด '+x[1].c+' + ที่ดิน '+x[1].l+' + อาคาร '+x[1].b+' = <b>'+x[1].t+'</b></div>').join('')+'<button data-a="r">📈 รายงานผล</button><button data-a="k">เมนูหลัก</button></div>'}
+const tot=p=>[p.st.reduce((a,x)=>a+x[0],0),p.st.reduce((a,x)=>a+x[1],0)];
+function report(s){if(!s)return modal('<h3>ยังไม่มีข้อมูลการเล่น</h3>เริ่มเล่นเกมก่อนแล้วจึงดูรายงานได้',['ปิด']);
+const R=s.pl.map((p,k)=>nw(k,s).t);let h='<h3>📈 รายงานผลการเรียนรู้</h3>';
+s.pl.forEach((p,k)=>{const[C,T]=tot(p),ps=p.st.map(x=>x[1]?x[0]/x[1]:null);
+h+='<div class="pl" style="border-color:'+p.c+'"><b>'+p.n+'</b> · อันดับ '+(R.filter(x=>x>R[k]).length+1)+'<br>ตอบ '+T+' ข้อ ถูก '+C+' ผิด '+(T-C)+' ('+(T?Math.round(C*100/T):0)+'%)<br>เงิน '+p.cash+' · ทรัพย์สินสุทธิ '+R[k]+'<br>'
++p.st.map((x,j)=>CT[j]+' <span class="bar"><i style="width:'+Math.round((ps[j]||0)*100)+'%"></i></span> '+x[0]+'/'+x[1]).join('<br>')
++'<br>✅ ทำได้ดี: '+(CT.filter((c,j)=>ps[j]>=.7).join(', ')||'-')+'<br>📚 ควรทบทวน: '+(CT.filter((c,j)=>ps[j]==null||ps[j]<.6).join(', ')||'-')+'</div>'});
+modal(h,['ส่งออกไฟล์ CSV','ปิด']).then(k=>{if(k==0)csv(s)})}
+function csv(s){let t='ผู้เล่น,ตอบทั้งหมด,ถูก,ผิด,ร้อยละ,'+CT.map(c=>c+' ถูก จาก ทั้งหมด').join(',')+',เงินสด,ทรัพย์สินสุทธิ\n';
+s.pl.forEach((p,k)=>{const[C,T]=tot(p);t+=[p.n,T,C,T-C,T?Math.round(C*100/T):0,...p.st.map(x=>x[0]+' จาก '+x[1]),p.cash,nw(k,s).t].join(',')+'\n'});
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='dgm-report.csv';a.click()}
+const H={n:async()=>{const s=load();if(s&&!s.over&&await modal('เริ่มเกมใหม่จะลบเกมที่บันทึกไว้ ยืนยันหรือไม่?',['ยืนยัน','ยกเลิก']))return;setup()},
+c:()=>{S=load();inG=1;busy=0;draw()},i:how,k:menu,go,m:manage,
+r:()=>report(inG?S:load()),s:()=>{on=!on;inG?draw():menu()},
+h:()=>modal('<h3>📜 ประวัติการเล่น</h3><div class="lg" style="max-height:60vh">'+S.log.slice(-40).reverse().join('<br>')+'</div>',['ปิด']),
+x:()=>{save();menu()}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a],.t,#rb');if(!t)return;
+if(t.id=='rb')return roll();if(t.classList.contains('t'))return info(+t.dataset.i);if(!t.disabled)H[t.dataset.a]()});
+menu();
+</script></body></html>
